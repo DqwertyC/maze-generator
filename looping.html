@@ -4,25 +4,34 @@
     <meta charset="utf-8" />
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Looping Maze Generator</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico" />
+    <link rel="stylesheet" href="TemplateData/style.css" />
   </head>
-  <body style="text-align: center; padding: 0; border: 0; margin: 0">
-    <div
-      style="
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100vw;
-        height: 100vh;
-      "
-    >
-      <canvas
-        id="unity-canvas"
-        tabindex="-1"
-        style="width: 100%; height: 100%; background: #2f2f3f"
-      ></canvas>
+  <body style="text-align: center; padding: 0; border: 0; margin: 0; background: #2f2f3f">
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" style="width: 100%; height: 100%; background-color: #2f2f3f"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"></div>
     </div>
     <script src="LoopingBuild/Builds.loader.js"></script>
     <script>
+      //Prevent Ctrl+S
+      document.onkeydown = function (e) {
+        e = e || window.event; //Get event
+        if (!e.ctrlKey) return;
+        var code = e.which || e.keyCode; //Get key code
+        switch (code) {
+          case 83: //Block Ctrl+S
+            e.preventDefault();
+            break;
+        }
+      };
+
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
         var meta = document.createElement("meta");
@@ -47,7 +56,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "dqwertyc.dev",
         productName: "Looping Maze Generator",
-        productVersion: "1.0.0",
+        productVersion: "1.0.1",
         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
       })
